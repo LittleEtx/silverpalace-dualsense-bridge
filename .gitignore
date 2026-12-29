@@ -1,0 +1,9 @@
+/dist/
+/build/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.log
+dsound_orig.dll

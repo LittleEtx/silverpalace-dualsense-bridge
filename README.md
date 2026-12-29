@@ -15,7 +15,7 @@
 ## 功能
 
 - 通过 Windows HID 直接读取 DualSense（`VID_054C`、`PID_0CE6`）和 DualSense Edge（`PID_0DF2`）
-- 摇杆、十字键、面键、肩键、扳机、L3/R3、Options、Create/Share、PS、Mute 读取
+- 摇杆、十字键、面键、肩键、扳机、L3/R3、Options、Create/Share、PS 读取
 - 触摸板压按映射为 Xbox `View`（游戏内对应触摸板图标的功能，例如对话自动播放/探索地图）
 - `XInputSetState` 震动转为 DualSense 普通马达震动
 - 固定显示 PS5 按键图标，并在游戏退出重写配置后自动保留该设置（本代理通过 `SP.KeyIcon.ForceDeviceSet=2` 固定图标；游戏本身支持图标切换，但代理没有实现自动跟随输入设备切换）
@@ -147,7 +147,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 
 - **反作弊**：本项目在游戏进程内修改导入地址表（IAT）并加载未签名 DLL，这属于第三方修改。即使只处理手柄输入，也可能被反作弊警告、拦截或导致账号处罚。作者不对账号安全作任何保证。
 - **游戏更新**：导入表、XInput 调用方式或配置行为变化后可能失效，甚至导致无法启动。出现异常时请运行卸载脚本。
-- **其他手柄**：只处理 DualSense/Edge。如果电脑上同时连接了 Xbox 手柄，除 0 号槽位以外会尝试转发到系统 XInput；未完整测试多手柄场景。
+- **其他手柄**：只处理 DualSense/Edge，并且只使用 0 号 XInput 槽位。当前游戏版本通过延迟导入加载 XInput，其他槽位不会被转发到系统 XInput；多手柄场景未支持。
 - **高级反馈**：本实现只映射了普通震动马达，没有自适应扳机和完整触觉反馈。
 - **输入聚焦**：`XInputGetState` 只按槽位返回手柄状态，没有实现窗口是否拥有焦点的判断。
 - **代码签名**：DLL 未签名，部分安全软件可能拦截或隔离它。只从本仓库源码构建，不要下载来源不明的二进制。

@@ -1,5 +1,6 @@
 param(
-    [string]$GameRoot = ''
+    [string]$GameRoot = '',
+    [string]$DllPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,10 +45,13 @@ try {
     }
 
     $repoRoot = Split-Path -Parent $PSScriptRoot
-    $builtDll = Join-Path $repoRoot 'dist\dsound.dll'
-    if (-not (Test-Path -LiteralPath $builtDll)) {
-        throw 'dist\dsound.dll not found. Run build.bat from an x64 Native Tools Command Prompt first.'
+    if (-not $DllPath) {
+        $DllPath = Join-Path $repoRoot 'dist\dsound.dll'
     }
+    if (-not (Test-Path -LiteralPath $DllPath)) {
+        throw "Proxy DLL not found: $DllPath. Download dsound.dll from a GitHub Release and pass -DllPath, or run build.bat first."
+    }
+    $builtDll = (Resolve-Path -LiteralPath $DllPath).Path
 
     $root = Find-GameRoot $GameRoot
     $win64 = Join-Path $root 'SilverPalace\Binaries\Win64'
@@ -75,6 +79,7 @@ try {
         [IO.File]::AppendAllText($engineIni, $addition, (New-Object Text.UTF8Encoding($false)))
     }
 
+    Write-Output "Installed proxy from: $builtDll"
     Write-Output "Installed proxy into: $win64"
     Write-Output "Backup: $backupDir"
     Write-Output 'Launch Silver Palace from its official shortcut. Log: %TEMP%\SilverPalaceDualSense.log'

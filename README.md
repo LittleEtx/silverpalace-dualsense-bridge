@@ -47,19 +47,53 @@ build.bat
 
 ## 安装
 
-1. 先构建 `dist\dsound.dll`
-2. 关闭《白银之城》和官方启动器
-3. 在**管理员 PowerShell** 中运行：
+安装前请先关闭《白银之城》和官方启动器。代理 DLL 有两种获取方式。
+
+### 方式一：直接下载 Release（推荐，无需自己编译）
+
+1. 打开 [Releases](https://github.com/LittleEtx/silverpalace-dualsense-bridge/releases/latest)，下载 `dsound.dll` 和 `SHA256SUMS.txt`
+2. 可选：核对下载文件的 SHA-256：
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\dsound.dll
+```
+
+3. 将下载的 `dsound.dll` 放到任意位置，例如 `%USERPROFILE%\Downloads\dsound.dll`
+4. 获取本仓库（`git clone` 或下载 Source code ZIP）后，在**管理员 PowerShell** 中运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -DllPath "$env:USERPROFILE\Downloads\dsound.dll"
+```
+
+### 方式二：从源码构建后安装
+
+1. 先按上一节运行 `build.bat`，得到 `dist\dsound.dll`
+2. 在**管理员 PowerShell** 中运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-如果游戏不在默认路径：
+如果游戏不在默认路径，两种方式都可以追加 `-GameRoot`：
 
 ```powershell
-.\scripts\install.ps1 -GameRoot "C:\Program Files\SilverPalaceLauncherCN\Silver Palace"
+.\scripts\install.ps1 -DllPath "$env:USERPROFILE\Downloads\dsound.dll" -GameRoot "C:\Program Files\SilverPalaceLauncherCN\Silver Palace"
 ```
+
+### 手动安装
+
+如果不运行安装脚本，可以手动完成：
+
+1. 将 `dsound.dll` 放到 `<GameRoot>\SilverPalace\Binaries\Win64\dsound.dll`
+2. 将 `C:\Windows\System32\dsound.dll` 复制为 `<GameRoot>\SilverPalace\Binaries\Win64\dsound_orig.dll`
+3. 在 `<GameRoot>\SilverPalace\Saved\Config\WindowsClient\Engine.ini` 中加入：
+
+   ```ini
+   [ConsoleVariables]
+   SP.KeyIcon.ForceDeviceSet=2
+   ```
+
+4. 从官方快捷方式启动游戏
 
 安装脚本会：
 
